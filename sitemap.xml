@@ -1,45 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://royalservices.me/</loc>
-    <lastmod>2025-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://royalservices.me/tours-budva.html</loc>
-    <lastmod>2025-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://royalservices.me/tours-kotor.html</loc>
-    <lastmod>2025-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://royalservices.me/boat-tours.html</loc>
-    <lastmod>2025-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://royalservices.me/airport-transfers.html</loc>
-    <lastmod>2025-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://royalservices.me/other-transfers.html</loc>
-    <lastmod>2025-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://royalservices.me/transfers.html</loc>
-    <lastmod>2025-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
-  </url>
+<url><loc>https://royalservices.me/</loc></url>
+<url><loc>https://royalservices.me/tours.html</loc></url>
+<url><loc>https://royalservices.me/tours-budva.html</loc></url>
+<url><loc>https://royalservices.me/tours-kotor.html</loc></url>
+<url><loc>https://royalservices.me/tours-bar.html</loc></url>
+<url><loc>https://royalservices.me/tours-ulcinj.html</loc></url>
+<url><loc>https://royalservices.me/tours-tivat.html</loc></url>
+<url><loc>https://royalservices.me/tours-perast.html</loc></url>
+<url><loc>https://royalservices.me/boat-tours.html</loc></url>
+<url><loc>https://royalservices.me/shared-tours.html</loc></url>
+<url><loc>https://royalservices.me/cruise-excursions.html</loc></url>
+<url><loc>https://royalservices.me/kotor-shore-excursion.html</loc></url>
+<url><loc>https://royalservices.me/montenegro-highlights.html</loc></url>
+<url><loc>https://royalservices.me/durmitor-tara.html</loc></url>
+<url><loc>https://royalservices.me/bar-shore-excursion.html</loc></url>
+<url><loc>https://royalservices.me/blue-cave.html</loc></url>
+<url><loc>https://royalservices.me/kotor-bay.html</loc></url>
+<url><loc>https://royalservices.me/lovcen-cetinje.html</loc></url>
+<url><loc>https://royalservices.me/ostrog-monastery.html</loc></url>
+<url><loc>https://royalservices.me/shkoder-albania.html</loc></url>
+<url><loc>https://royalservices.me/dubrovnik-montenegro.html</loc></url>
+<url><loc>https://royalservices.me/private-tours.html</loc></url>
+<url><loc>https://royalservices.me/transfers.html</loc></url>
+<url><loc>https://royalservices.me/airport-transfers.html</loc></url>
+<url><loc>https://royalservices.me/other-transfers.html</loc></url>
+<url><loc>https://royalservices.me/about.html</loc></url>
+<url><loc>https://royalservices.me/reviews.html</loc></url>
+<url><loc>https://royalservices.me/faq.html</loc></url>
+<url><loc>https://royalservices.me/contact.html</loc></url>
+<url><loc>https://royalservices.me/kotor-cruise-planning.html</loc></url>
+<url><loc>https://royalservices.me/bar-or-budva.html</loc></url>
+<url><loc>https://royalservices.me/packing-durmitor.html</loc></url>
+<url><loc>https://royalservices.me/travel-guide.html</loc></url>
+<url><loc>https://royalservices.me/booking-terms.html</loc></url>
+<url><loc>https://royalservices.me/cancellation.html</loc></url>
+<url><loc>https://royalservices.me/privacy.html</loc></url>
+<url><loc>https://royalservices.me/cookies.html</loc></url>
 </urlset>

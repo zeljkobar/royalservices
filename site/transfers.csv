@@ -1,0 +1,29 @@
+airport,destination,Minivan,Car
+Podgorica,Budva,120,90
+Podgorica,Bečići,120,90
+Podgorica,Petrovac,120,90
+Podgorica,Sveti Stefan,120,90
+Podgorica,Sutomore,110,82.50
+Podgorica,Bar,130,97.50
+Podgorica,Ulcinj,170,127.50
+Podgorica,Kotor,160,120
+Podgorica,Tivat,160,120
+Podgorica,Žabljak,190,142.50
+Podgorica,Kolašin,120,90
+Podgorica,Herceg Novi,190,142.50
+Podgorica,Plav,250,187.50
+Podgorica,Gusinje,250,187.50
+Tivat,Budva,80,60
+Tivat,Bečići / Rafailovići,90,67.50
+Tivat,Sveti Stefan / Pržno,100,75
+Tivat,Petrovac,110,82.50
+Tivat,Sutomore,130,97.50
+Tivat,Bar,150,112.50
+Tivat,Ulcinj,190,142.50
+Tivat,Kotor,60,45
+Tivat,Tivat,40,30
+Tivat,Žabljak,280,210
+Tivat,Kolašin,230,172.50
+Tivat,Herceg Novi,100,75
+Tivat,Perast,100,75
+Tivat,Plav / Gusinje,300,225

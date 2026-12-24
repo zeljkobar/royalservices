@@ -47,3 +47,12 @@ yarn-error.log*
 
 # System Files
 Thumbs.db
+
+# Local preview data
+.local-royal/
+__pycache__/
+
+# Internal briefs, generated reports and duplicate camera originals
+/zadaci/
+/output/
+/images/IMG_20261224_131431.jpg

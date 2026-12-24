@@ -1,242 +1,32 @@
-# Royal Services Montenegro - Website
+# Royal Services Montenegro
 
-Jednostavan, brz i moderan sajt napravljen samo sa HTML, CSS i JavaScript.
+Engleski sajt za ture i transfere. Grana `main` sadrži izvorni kod i generisane statičke stranice.
 
-## 📁 Struktura projekta
+## Pregled na Mac-u
 
-```
-royalservices.me/
-├── index.html          # Glavna HTML stranica
-├── css/
-│   └── styles.css      # Svi stilovi
-├── js/
-│   └── script.js       # JavaScript funkcionalnost
-├── images/             # Folder za slike
-│   ├── hero-bg.jpg
-│   ├── tours-budva.jpg
-│   ├── tours-kotor.jpg
-│   ├── transfers.jpg
-│   ├── kotor-bay.jpg
-│   ├── durmitor.jpg
-│   ├── lake-skadar.jpg
-│   ├── budva-riviera.jpg
-│   ├── lovcen.jpg
-│   ├── albania-tour.jpg
-│   └── montenegro-landscape.jpg
-└── README.md
-```
+Dvoklik na **Pokreni sajt.command** ili iz korijena projekta pokreni `python3 preview.py`. Potreban je Python 3.9+ bez dodatnih biblioteka. Pregled sluša samo na 127.0.0.1. Otvori [sajt](http://127.0.0.1:8088/) ili [lokalni panel](http://127.0.0.1:8088/office). Terminal sa procesom ostavi otvoren dok koristiš pregled. Za zaustavljanje pritisni Ctrl+C.
 
-## 🚀 Kako pokrenuti sajt
+## Cijene, upiti i testiranje
 
-### Opcija 1: Otvoriti direktno u browseru
+- U panelu otvori turu i polazište, upiši cijenu po osobi u eurima i izaberi “Sačuvaj izmjenu”. Osvježi otvorenu stranicu ture. Prazna cijena znači ponudu na upit. Prije izmjene postojeće ponude provjeri da li link za plaćanje odgovara novoj cijeni.
+- Test upita možeš probati na stranici ture. Izaberi “Send enquiry”, popuni obrazac probnim podacima i klikni “Save test enquiry”. U panelu pogledaj upit i nacrte, promijeni stanje ili obriši probni upit. Lokalna SQLite baza .local-royal/preview.sqlite nije javni dio sajta. Lokalni panel nema prijavu, zato koristi samo probne podatke na svom računaru.
+- Za turu sa cijenom izaberi “Group” i odgovarajući grad. Otvori “Instant booking · test only” i probaj uspjeh ili odbijanje. Simulacija koristi cijenu iz kataloga i ne rezerviše stvarna mjesta. Nema stvarnih kartica, naplate ni slanja potvrda.
+- WhatsApp i e-mail dugmad otvaraju aplikaciju sa pripremljenom porukom. Korisnik je šalje iz svoje aplikacije. Ne koristi stvarne kontakt kanale za probu. Opšti upiti ostaju na zahtjev do potvrde tima.
+- Polje za HTTPS adresu u panelu podržava provjereni link spoljnog servisa za rezervaciju i kartice. Prikazuje dugme samo za podešenu turu i grad. Pri testiranju unesi samo adresu probnog okruženja. Raspoloživost, plaćanje i automatska dostava potvrda zavise od povezanog servisa [CONFIRM]. Nema ključeva u HTML-u. Stari Node backend nije pokrenut niti je dio lokalnog toka.
+- Postojeći GA4 se ne učitava na localhostu. Na glavnom domenu potreban je pristanak u Cookie preferences. Izbor se može opozvati na svakoj stranici.
 
-1. Dva puta klikni na `index.html` fajl
-2. Sajt će se otvoriti u tvom default browseru
+## Sadržaj i održavanje
 
-### Opcija 2: Pokrenuti sa lokalnim serverom (preporučeno)
+- `site/departures.csv` sadrži grad, trajanje, iznos, bilješke i opcioni link po polazištu za ture. Polazni podaci su iz zadaci/.
+- `site/transfers.csv` sadrži aerodrom, odredište i cijene u eurima sa PDV-om. Prva cijena je za kombi (Minivan), a druga za auto (Car). Iste podatke koriste obje stranice sa cjenovnikom i obrazac za upit.
+- `site/catalog.py` sadrži rute i tekstove itinerera. Opise, pravne stranice i zajedničke komponente uređuj u `site/build.py`. Pitanja i odgovori su u `site/faq.txt`.
+- Pokreni `python3 site/build.py` poslije uređivanja. Generator ponovo pravi HTML, js/trips.js, sitemap.xml, robots.txt i SEO tabele. Direktno uređivanje generisanih stranica bilo bi izgubljeno pri ponovnom pokretanju.
+- Za izgled i ponašanje koriste se css/royal.css i js/royal.js. SVG logotipi, optimizovane fotografije i lokalni WOFF2 fontovi nalaze se u assets/.
+- Pokreni `python3 site/validate.py` za lokalne linkove, naslove i strukturirane podatke. Sa pokrenutim pregledom i instaliranim Playwright-om, `node site/check.cjs` provjerava prikaz, formu, pretragu i testno plaćanje. CHROMIUM_PATH je opcioni put do preglednika. Test koristi početne cijene iz kataloga, blokira spoljne zahtjeve i briše samo upite koje je sam napravio.
+- Generator lokalno pravi SEO tabelu i popis fotografija u `output/launch/`.
 
-Za najbolje performanse, koristi lokalni server:
+## Objava preko GitHuba
 
-**Sa Python 3:**
+Prije slanja izmjena pokreni generator i provjeru. Na serveru povuci provjereni commit iz grane `main` u radni direktorijum izvan javnog direktorijuma. Za objavu izdvoji samo HTML stranice, `robots.txt`, `sitemap.xml`, `assets/`, `css/royal.css`, `js/royal.js`, `js/trips.js` i fotografije sa prethodnih javnih adresa. Sačuvaj prethodnu verziju prije aktiviranja nove.
 
-```bash
-cd /Users/summasummarum/Desktop/royalservices.me
-python3 -m http.server 8000
-```
-
-Zatim otvori: http://localhost:8000
-
-**Sa Node.js (ako imaš instaliran):**
-
-```bash
-npx serve
-```
-
-**Sa PHP:**
-
-```bash
-php -S localhost:8000
-```
-
-## 📸 Slike
-
-Trenutno su slike placeholder-i. Dodaj svoje slike u `images/` folder sa sledećim imenima:
-
-- `hero-bg.jpg` - Pozadina hero sekcije (1920x1080px)
-- `tours-budva.jpg` - Tours iz Budve (800x600px)
-- `tours-kotor.jpg` - Tours iz Kotora (800x600px)
-- `transfers.jpg` - Transfer usluge (800x600px)
-- `kotor-bay.jpg` - Kotor Bay tura (800x600px)
-- `durmitor.jpg` - Durmitor park (800x600px)
-- `lake-skadar.jpg` - Skadarsko jezero (800x600px)
-- `budva-riviera.jpg` - Budva rivijera (800x600px)
-- `lovcen.jpg` - Lovćen (800x600px)
-- `albania-tour.jpg` - Albanija tura (800x600px)
-- `montenegro-landscape.jpg` - Crna Gora pejzaž (800x600px)
-
-## 📧 Kontakt forma
-
-Kontakt forma je konfigurisana da koristi **FormSubmit.co** servis (besplatan).
-
-### Kako aktivirati kontakt formu:
-
-1. **Korišćenjem FormSubmit.co (najlakše, besplatno):**
-
-   - Forma je već konfigurisana
-   - Prvo slanje mejla će tražiti verifikaciju
-   - FormSubmit.co će poslati email na `royalservicesme@gmail.com`
-   - Klikni na link u emailu da aktiviraš
-   - Posle toga će svi mejlovi automatski dolaziti
-
-2. **Korišćenjem EmailJS (više kontrole):**
-
-   - Registruj se na [EmailJS.com](https://www.emailjs.com/)
-   - Kreiraj email service i template
-   - Kopiraj Service ID i Template ID
-   - U `js/script.js` odkomentiraj EmailJS sekciju i dodaj svoje kredencijale
-   - Dodaj EmailJS SDK u `index.html`:
-     ```html
-     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-     ```
-
-3. **Sopstveni backend:**
-   - Ako imaš svoj server, možeš kreirati API endpoint
-   - Odkomentiraj backend API sekciju u `js/script.js`
-   - Prilagodi URL i metode po potrebi
-
-## 🌐 Hosting opcije
-
-### Besplatni hosting:
-
-1. **Netlify** (preporučeno)
-
-   - Odlične performanse
-   - Automatski SSL
-   - Drag & drop deploy
-   - [netlify.com](https://www.netlify.com/)
-
-2. **GitHub Pages**
-
-   - Besplatno za javne repozitorijume
-   - [pages.github.com](https://pages.github.com/)
-
-3. **Vercel**
-   - Brz i pouzdan
-   - [vercel.com](https://vercel.com/)
-
-### Kako postaviti na Netlify:
-
-1. Idi na [netlify.com](https://www.netlify.com/)
-2. Registruj se (besplatno)
-3. Prevuci ceo folder `royalservices.me` na Netlify
-4. Sajt je live za par sekundi!
-5. Možeš povezati svoj domen `royalservices.me`
-
-## ✨ Karakteristike
-
-### Performanse:
-
-- ✅ Nema WordPress-a - mnogo brži sajt
-- ✅ Minimalan kod - samo ono što treba
-- ✅ Optimizovano za brzinu
-- ✅ Mobile-first responsive dizajn
-
-### Funkcionalnosti:
-
-- ✅ Sticky navigacija sa scroll efektom
-- ✅ Mobile hamburger meni
-- ✅ Smooth scrolling
-- ✅ Radna kontakt forma
-- ✅ Animacije na scroll
-- ✅ SEO optimizovano
-- ✅ Social media linkovi
-
-### Dizajn:
-
-- ✅ Moderan i čist izgled
-- ✅ Profesionalne boje (plava/zlatna)
-- ✅ Card layout za ture
-- ✅ Hover efekti
-- ✅ Font Awesome ikone
-
-## 🔧 Prilagođavanje
-
-### Promena boja:
-
-Otvori `css/styles.css` i promeni CSS varijable:
-
-```css
-:root {
-  --primary-color: #1a5490; /* Glavna plava */
-  --secondary-color: #d4af37; /* Zlatna */
-  --dark-color: #1a1a1a; /* Tamna */
-}
-```
-
-### Dodavanje novih tura:
-
-U `index.html` kopiraj postojeći `.tour-card` div i promeni sadržaj.
-
-### Promena tekstova:
-
-Svi tekstovi su direktno u `index.html` - lako za editovanje.
-
-## 📱 Responsive
-
-Sajt je potpuno responsive i radi odlično na:
-
-- 📱 Mobilnim telefonima
-- 📱 Tabletima
-- 💻 Laptopovima
-- 🖥️ Desktop računarima
-
-## 🌍 Multi-jezik (opciono)
-
-Trenutno je sajt na engleskom. Za dodavanje crnogorskog jezika:
-
-1. Kreiraj `index-me.html` sa prevodom
-2. Ili koristi JavaScript za dinamičku promenu jezika
-
-## 📊 Analytics (opciono)
-
-Za praćenje posetilaca, dodaj Google Analytics:
-
-1. Registruj se na [analytics.google.com](https://analytics.google.com/)
-2. Dodaj tracking kod u `<head>` sekciju `index.html`
-
-## 🔒 Sigurnost
-
-- Svi eksterni linkovi imaju `rel="noopener noreferrer"`
-- Validacija forme na klijentskoj strani
-- Bez baza podataka - nema rizika od SQL injection
-
-## 💡 Saveti
-
-1. **Optimizuj slike** pre upload-a (koristi TinyPNG.com)
-2. **Koristi WebP format** za slike (bolja kompresija)
-3. **Testiraj sajt** na različitim uređajima
-4. **Proveri brzinu** na [PageSpeed Insights](https://pagespeed.web.dev/)
-
-## 📞 Podrška
-
-Ako nešto ne radi:
-
-1. Proveri da li su svi fajlovi na pravim lokacijama
-2. Otvori browser Console (F12) za greške
-3. Proveri da li ima pravopisnih grešaka u putanjama
-
-## 🎉 Prednosti u odnosu na WordPress
-
-| WordPress          | Ovaj sajt            |
-| ------------------ | -------------------- |
-| Spor               | ⚡ Ultra brz         |
-| Kompleksan         | ✅ Jednostavan       |
-| Potreban hosting   | ✅ Besplatan hosting |
-| Redovno održavanje | ✅ Bez održavanja    |
-| Sigurnosni rizici  | ✅ Siguran           |
-| Teški za backup    | ✅ Lak backup        |
-
----
-
-**Napravljen za Royal Services Montenegro** 🇲🇪
-Jednostavan, brz i efikasan web sajt bez komplikacija!
+Lokalni panel, baza, izvorni kod, Git istorija, `zadaci/` i `output/` ne pripadaju javnom direktorijumu. Nginx direktno služi statičke fajlove. Na serveru se za ovaj sajt ne pokreću lokalni pregled i Node backend.
